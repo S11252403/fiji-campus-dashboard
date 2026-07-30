@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiji Campus Bus & Weather Dashboard</title>
+
+    <style>
+        /* General page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Dashboard container */
+        .container {
+            background: white;
+            width: 380px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0066cc;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+
+        /* Result message */
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Weather section */
+        .weather-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f2f9ff;
+            border-left: 5px solid #0077cc;
+            border-radius: 5px;
+        }
+
+        .weather-box h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Fiji Campus Bus & Weather Dashboard</h1>
+
+    <!-- Input field for budget -->
+    <label for="budget">Enter Bus Fare Budget (FJD):</label>
+    <input type="number" id="budget" placeholder="Enter your budget">
+
+    <!-- Button to calculate rides -->
+    <button onclick="calculateRides()">Calculate Bus Rides</button>
+
+    <!-- Result message -->
+    <div id="result"></div>
+
+    <!-- Weather Forecast -->
+    <div class="weather-box">
+        <h3>Today's Weather - Suva</h3>
+        <p>
+            🌤️ Partly Cloudy<br>
+            🌡 Temperature: 27°C<br>
+            💧 Humidity: 78%<br>
+            💨 Light Southeast Winds
+        </p>
+    </div>
+
+</div>
+
+<script>
+    /*
+        Function to calculate how many bus rides
+        a student can afford.
+
+        Assumption:
+        Each bus ride costs FJD 1.50.
+    */
+    function calculateRides() {
+
+        const farePerRide = 1.50;
+
+        // Get the user's input
+        const budgetInput = document.getElementById("budget").value;
+        const budget = parseFloat(budgetInput);
+
+        // Reference to the result box
+        const result = document.getElementById("result");
+
+        /*
+            Validate the input.
+            Show an error if:
+            - The input is empty
+            - It is not a number
+            - It is negative
+        */
+        if (budgetInput.trim() === "" || isNaN(budget) || budget < 0) {
+            result.style.color = "red";
+            result.innerHTML = "Please enter a valid positive dollar amount.";
+            return;
+        }
+
+        // Calculate the number of rides
+        const rides = Math.floor(budget / farePerRide);
+
+        // Display the answer
+        result.style.color = "green";
+        result.innerHTML = "You can afford <strong>" + rides + "</strong> bus ride(s).";
+    }
+
+    /*
+        The weather information above is static.
+        In a real application, JavaScript could
+        retrieve live weather data from a weather API.
+    */
+</script>
+
+</body>
+</html>
